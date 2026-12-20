@@ -33,6 +33,7 @@ $(document).ready(function() {
 
     //------- Lightbox  js --------//  
 
+    if ($.fn.magnificPopup) {
     $('.img-gal').magnificPopup({
         type: 'image',
         gallery: {
@@ -47,6 +48,7 @@ $(document).ready(function() {
         preloader: false,
         fixedContentPos: false
     });
+    }
 
     //------- Superfish nav menu  js --------//  
 

@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html class="no-js" lang="en"><head>
-    <meta charset="utf-8"/>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; frame-src https://www.google.com https://maps.google.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="js/security.js"></script>
     <!-- Mobile Specific Meta -->
     <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
     <!-- Favicon-->
@@ -36,9 +39,7 @@
         ============================================= -->
         <link href="css/linearicons.css" rel="stylesheet"/>
         <link href="css/font-awesome.min.css" rel="stylesheet"/>
-        <link href="css/bootstrap.css" rel="stylesheet"/>
-        <link href="css/magnific-popup.css" rel="stylesheet"/>
-        <link href="css/nice-select.css" rel="stylesheet"/>							
+        <link href="css/bootstrap.css" rel="stylesheet"/>							
         <link href="css/animate.min.css" rel="stylesheet"/>
         <link href="css/owl.carousel.css" rel="stylesheet"/>				
         <link href="css/main.css" rel="stylesheet"/>
@@ -55,15 +56,15 @@
                       <div class="col-lg-6 col-sm-6 col-6 header-top-left">
                         <ul>
                             <li><a href="contact.html">Visit Us</a></li>
-                            <li><a href="https://www.shohoz.com/">Buy Tickets</a></li>
+                            <li><a href="https://www.shohoz.com/" target="_blank" rel="noopener noreferrer">Buy Tickets</a></li>
                         </ul>			
                       </div>
                       <div class="col-lg-6 col-sm-6 col-6 header-top-right">
                         <div class="header-social">
-                            <a aria-label="Facebook" href="https://www.facebook.com/" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-facebook"></i></a>
-								<a aria-label="Twitter" href="https://www.twitter.com/" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-twitter"></i></a>
-								<a aria-label="Instagram" href="https://www.instagram.com/" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-instagram"></i></a>
-								<a aria-label="YouTube" href="https://www.youtube.com/" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-youtube"></i></a>
+                            <a aria-label="Facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa fa-facebook"></i></a>
+								<a aria-label="Twitter" href="https://www.twitter.com/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa fa-twitter"></i></a>
+								<a aria-label="Instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa fa-instagram"></i></a>
+								<a aria-label="YouTube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa fa-youtube"></i></a>
 						</div>
                         </div>
                       </div>
@@ -221,7 +222,7 @@ We help travellers discover the best of Bangladesh and its neighbours: the tea g
                                 <input name="_subject" type="hidden" value="New newsletter subscriber"/>
                                 <input autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text"/>
                                 <div class="input-group d-flex flex-row">
-                                    <input aria-label="Email address" name="email" placeholder="Email Address" required="" type="email"/>
+                                    <input aria-label="Email address" name="email" placeholder="Email Address" required="" type="email" maxlength="120" autocomplete="email"/>
                                     <button aria-label="Subscribe" class="btn bb-btn"><span class="lnr lnr-location"></span></button>
                                 </div>
                                 <div class="mt-10 info alert-msg"></div>
@@ -237,12 +238,12 @@ We help travellers discover the best of Bangladesh and its neighbours: the tea g
                 </div>
 
                 <div class="row footer-bottom d-flex justify-content-between align-items-center">
-                    <p class="col-lg-8 col-sm-12 footer-text m-0">Copyright © <span class="js-year">2026</span> Travelista. All rights reserved. | Template by <a href="https://colorlib.com" rel="noopener" target="_blank">Colorlib</a></p>
+                    <p class="col-lg-8 col-sm-12 footer-text m-0">Copyright © <span class="js-year">2026</span> Travelista. All rights reserved. | Template by <a href="https://colorlib.com" target="_blank" rel="noopener noreferrer">Colorlib</a></p>
                     <div class="col-lg-4 col-sm-12 footer-social">
-                        <a aria-label="Facebook" href="https://www.facebook.com/" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-facebook"></i></a>
-                        <a aria-label="Twitter" href="https://www.twitter.com/" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-twitter"></i></a>
-                        <a aria-label="Instagram" href="https://www.instagram.com/" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-instagram"></i></a>
-                        <a aria-label="YouTube" href="https://www.youtube.com/" rel="noopener" target="_blank"><i aria-hidden="true" class="fa fa-youtube"></i></a>
+                        <a aria-label="Facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa fa-facebook"></i></a>
+                        <a aria-label="Twitter" href="https://www.twitter.com/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa fa-twitter"></i></a>
+                        <a aria-label="Instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa fa-instagram"></i></a>
+                        <a aria-label="YouTube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fa fa-youtube"></i></a>
                 </div>
                     <p class="col-12 footer-text m-0 mt-10" style="font-size:12px;opacity:.7">Travelista is a portfolio project. Tour dates, prices and offers shown are examples.</p>
 </div>
@@ -256,9 +257,7 @@ We help travellers discover the best of Bangladesh and its neighbours: the tea g
         <script src="js/vendor/bootstrap.min.js"></script>					
           <script src="js/easing.min.js"></script>			
         <script src="js/hoverIntent.js"></script>
-        <script src="js/superfish.min.js"></script>
-        <script src="js/jquery.magnific-popup.min.js"></script>						
-        <script src="js/jquery.nice-select.min.js"></script>					
+        <script src="js/superfish.min.js"></script>					
         <script src="js/owl.carousel.min.js"></script>							
         <script src="js/mail-script.js"></script>	
         <script src="js/main.js"></script>	
