@@ -119,6 +119,17 @@ $(document).ready(function() {
             }
         }); 
 
+    //------- Accessible carousel dots --------//
+    function labelDots() {
+        $('.owl-carousel').each(function() {
+            $(this).find('.owl-dot').each(function(i) {
+                $(this).attr('aria-label', 'Go to slide ' + (i + 1));
+            });
+        });
+    }
+    labelDots();
+    $('.owl-carousel').on('initialized.owl.carousel refreshed.owl.carousel resized.owl.carousel', labelDots);
+
     //------- Mobile Nav  js --------//  
 
     if ($('#nav-menu-container').length) {
@@ -256,7 +267,7 @@ $(document).ready(function() {
     });
 
     //------- Back to top --------//
-    var $toTop = $('<a href="#" class="back-to-top" aria-label="Back to top"><span class="lnr lnr-chevron-up"></span></a>').appendTo('body');
+    var $toTop = $('<a href="#header" class="back-to-top" aria-label="Back to top"><span class="lnr lnr-chevron-up"></span></a>').appendTo('body');
     $(window).on('scroll', function() {
         $toTop.toggleClass('show', $(this).scrollTop() > 600);
     });

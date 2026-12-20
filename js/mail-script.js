@@ -11,11 +11,14 @@ $(document).ready(function () {
     var COOLDOWN_MS = 30 * 1000;
     var EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,63}$/;
 
-    function lastSent() {
-        try { return parseInt(sessionStorage.getItem('tv_last_submit') || '0', 10); } catch (e) { return 0; }
+    // One cooldown per kind of form, so subscribing to the newsletter
+    // doesn't block sending a contact message straight after.
+    function key(form) { return 'tv_last_submit_' + (form.attr('id') || 'newsletter'); }
+    function lastSent(form) {
+        try { return parseInt(sessionStorage.getItem(key(form)) || '0', 10); } catch (e) { return 0; }
     }
-    function markSent() {
-        try { sessionStorage.setItem('tv_last_submit', String(Date.now())); } catch (e) { /* storage blocked */ }
+    function markSent(form) {
+        try { sessionStorage.setItem(key(form), String(Date.now())); } catch (e) { /* storage blocked */ }
     }
 
     $('form.js-ajax-form').on('submit', function (e) {
@@ -49,7 +52,7 @@ $(document).ready(function () {
         if (!valid) { show('Please fill in all required fields.', false); return; }
         if (email && !EMAIL_RE.test(email)) { show('Please enter a valid email address.', false); return; }
 
-        var wait = COOLDOWN_MS - (Date.now() - lastSent());
+        var wait = COOLDOWN_MS - (Date.now() - lastSent(form));
         if (wait > 0) {
             show('Please wait ' + Math.ceil(wait / 1000) + ' seconds before sending again.', false);
             return;
@@ -71,7 +74,7 @@ $(document).ready(function () {
             data: form.serialize(),
             timeout: 15000
         }).done(function () {
-            markSent();
+            markSent(form);
             show('Thank you! Your message has been sent.', true);
             form.trigger('reset');
         }).fail(function () {

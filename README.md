@@ -28,3 +28,13 @@ The contact, booking and newsletter forms send submissions by email through [For
 ## Credits
 
 Template: [Colorlib](https://colorlib.com) (CC BY 3.0). Photos belong to their respective owners.
+
+## Quality checks
+
+Every push to `main` runs **Site check** (GitHub Actions): it validates all pages with the W3C HTML validator and runs `scripts/check_site.py`, which fails on broken links or images, missing security headers, inline scripts, or unsafe external links. Run it locally with:
+
+```bash
+python3 scripts/check_site.py
+```
+
+See [SECURITY.md](SECURITY.md) for how the site is protected.

@@ -194,3 +194,44 @@ select:focus-visible, textarea:focus-visible {
 #mobile-nav ul li a { padding: 12px 22px; letter-spacing: .5px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
 #mobile-nav ul li a:hover { color: var(--brand); }
 #mobile-body-overly { background: rgba(4, 9, 30, .6); }
+
+.section-divider { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+
+/* ==========================================================================
+   Accessibility: colour contrast (WCAG 2 AA, 4.5:1) and link visibility
+   ========================================================================== */
+/* footer sits on a dark background, so its grey text must be lighter */
+.footer-area, .footer-area p, .footer-area a, .footer-area li a,
+.footer-area .footer-text, .footer-area .js-year { color: #a3a8b8; }
+.footer-area .footer-text a, .footer-area a:hover { color: var(--brand); }
+.footer-area .footer-text a { text-decoration: underline; }
+.footer-area p.col-12.footer-text { color: #8f95a6; opacity: 1 !important; }
+
+/* links inside text: darker blue and underlined so they don't rely on colour alone */
+.map-btn, .contact-details a, .details-area p a, .single-destinations .details a.map-btn {
+  color: #0056b3;
+  text-decoration: underline;
+}
+.contact-details a { word-break: break-word; }
+
+/* white text on yellow was unreadable (1.8:1) – use dark text on the yellow buttons */
+.genric-btn.primary, .genric-btn.primary:hover,
+.book-form input[type="submit"], .primary-btn, .back-to-top { color: #222 !important; }
+.genric-btn.primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+
+/* ---------- Carousel dots: visible and clickable on every carousel ---------- */
+.owl-carousel .owl-dots { text-align: center; margin-top: 30px; }
+.owl-carousel .owl-dots.disabled { display: none; }
+.owl-carousel button.owl-dot {
+  width: 12px; height: 12px; margin: 0 5px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(248, 182, 0, .3);
+  cursor: pointer; transition: background .3s ease, transform .3s ease;
+}
+.owl-carousel button.owl-dot.active, .owl-carousel button.owl-dot:hover { background: var(--brand); transform: scale(1.2); }
+.footer-area .single-footer-widget ul li a,
+.footer-area .single-footer-widget p,
+.footer-area .footer-bottom a,
+.footer-area .footer-social a { color: #a3a8b8; }
+.footer-area .single-footer-widget ul li a:hover,
+.footer-area .footer-social a:hover { color: var(--brand); }
