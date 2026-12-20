@@ -1,0 +1,58 @@
+/* Booking form (demoform.html) – scoped so it doesn't affect the header or footer */
+.book-form {
+  max-width: 560px;
+  margin: 60px auto;
+  padding: 10px 24px 24px;
+  font-family: "Poppins", sans-serif;
+}
+
+.book-form .elem-group {
+  margin: 20px 0;
+}
+
+.book-form label {
+  display: block;
+  padding-bottom: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #222;
+}
+
+.book-form input,
+.book-form select,
+.book-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 15px;
+}
+
+.book-form input:focus,
+.book-form select:focus,
+.book-form textarea:focus {
+  outline: none;
+  border-color: #f8b600;
+}
+
+.book-form textarea {
+  height: 160px;
+}
+
+.book-form input[type="submit"] {
+  height: 50px;
+  margin-top: 10px;
+  background: #f8b600;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.book-form input[type="submit"]:hover {
+  background: #e0a400;
+}

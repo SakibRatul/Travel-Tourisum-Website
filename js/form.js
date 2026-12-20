@@ -1,21 +1,21 @@
-var currentDateTime = new Date();
-var year = currentDateTime.getFullYear();
-var month = (currentDateTime.getMonth() + 1);
-var date = (currentDateTime.getDate() + 1);
+// Booking form helpers
+(function () {
+    // Earliest selectable date is tomorrow
+    var t = new Date();
+    t.setDate(t.getDate() + 1);
+    var tomorrow = t.toISOString().slice(0, 10);
 
-if(date < 10) {
-  date = '0' + date;
-}
-if(month < 10) {
-  month = '0' + month;
-}
+    var start = document.querySelector('#checkin-date') || document.querySelector('input[name="Tour_Date"]');
+    var end = document.querySelector('#checkout-date') || document.querySelector('input[name="Tour_finish_date"]');
+    if (start) {
+        start.setAttribute('min', tomorrow);
+        start.addEventListener('change', function () {
+            if (end) end.setAttribute('min', this.value);
+        });
+    }
+    if (end) end.setAttribute('min', tomorrow);
 
-var dateTomorrow = year + "-" + month + "-" + date;
-var checkinElem = document.querySelector("#checkin-date");
-var checkoutElem = document.querySelector("#checkout-date");
-
-checkinElem.setAttribute("min", dateTomorrow);
-
-checkinElem.onchange = function () {
-    checkoutElem.setAttribute("min", this.value);
-}
+    // FormSubmit needs a full URL to redirect back to after a booking
+    var next = document.querySelector('.js-next');
+    if (next) next.value = new URL('congratulation.html', window.location.href).href;
+})();
