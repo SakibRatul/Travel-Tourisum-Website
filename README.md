@@ -18,8 +18,9 @@ python3 -m http.server 8000
 ## Deploy (GitHub Pages)
 
 1. Repository **Settings → Pages**
-2. **Source:** Deploy from a branch → `main` → `/ (root)` → Save
-3. The site goes live at `https://<username>.github.io/Travel-Tourisum-Website/`
+2. **Source:** **GitHub Actions** (not "Deploy from a branch")
+3. Every push to `main` runs [`deploy-pages.yml`](.github/workflows/deploy-pages.yml), which publishes **only** the website files (`*.html`, `css/`, `js/`, `fonts/`, `img/`, `robots.txt`, `sitemap.xml`). The backend code, SQL schemas, tests, scripts and SCSS sources are **not** served on the live site.
+4. The site goes live at `https://<username>.github.io/Travel-Tourisum-Website/`
 
 ## Forms
 
@@ -38,7 +39,7 @@ Template: [Colorlib](https://colorlib.com) (CC BY 3.0). Photos belong to their r
 
 ## Quality checks
 
-Every push to `main` runs **Site check** (GitHub Actions): it runs the backend's 35 API and attack tests, validates all pages with the W3C HTML validator and runs `scripts/check_site.py`, which fails on broken links or images, missing security headers, inline scripts, or unsafe external links. Run it locally with:
+Every push to `main` runs **Site check** (GitHub Actions): it runs the backend's 39 API and attack tests, validates all pages with the W3C HTML validator and runs `scripts/check_site.py`, which fails on broken links or images, missing security headers, inline scripts, or unsafe external links. Run it locally with:
 
 ```bash
 python3 scripts/check_site.py

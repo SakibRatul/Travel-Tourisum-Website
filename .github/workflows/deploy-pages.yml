@@ -1,0 +1,45 @@
+name: Deploy site
+
+# Publishes ONLY the public website files to GitHub Pages. Backend source,
+# database schemas, tests, scripts, SCSS sources and CI config stay in the
+# repository but are never served on the live website.
+#
+# One-time setup: Settings -> Pages -> Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble the public site
+        run: |
+          mkdir _site
+          cp -r *.html css js fonts img robots.txt sitemap.xml .nojekyll _site/
+          mkdir _site/.well-known && cp .well-known/security.txt _site/.well-known/
+          # Never publish anything that looks like source, config or a secret
+          ! find _site \( -name '*.py' -o -name '*.env*' -o -name '*.sql' -o -name '*.db' -o -name '*.scss' -o -name '*.md' \) | grep .
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

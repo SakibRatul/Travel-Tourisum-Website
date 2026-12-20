@@ -81,13 +81,15 @@ GitHub Pages only hosts static files, so the API needs a separate host. A `Docke
 | Attack | Defence |
 | --- | --- |
 | **SQL injection** | All database access goes through SQLAlchemy with bound parameters. User input is never inserted into SQL text, so `'; DROP TABLE …` is stored as plain text. Tested. |
-| **Malicious or oversized input** | Strict validation: unknown fields rejected, lengths limited (and mirrored in the column sizes), names letters-only, control characters refused, packages from a fixed list, dates and group size range-checked, emails validated. Bodies over 16 KB are rejected before they are read. |
+| **Malicious or oversized input** | Strict validation: unknown fields rejected, lengths limited (and mirrored in the column sizes), names letters-only, control characters refused, packages from a fixed list, dates and group size range-checked, emails validated. Bodies over 16 KB are rejected; chunked uploads are cut off as they stream in, never buffered. |
 | **XSS through stored data** | Scripts in names are refused. The API only returns JSON with `nosniff` and a `default-src 'none'` CSP. The website shows messages with `.text()`, never as HTML. |
 | **Spam / brute force / flooding** | Per-IP rate limit (5 requests/minute per endpoint by default), honeypot field, and the same answer for new or already-subscribed emails, so no one can probe who is subscribed. |
 | **Cross-site requests** | CORS allows only the origins in `ALLOWED_ORIGINS`. No cookies are used, so there is nothing for CSRF to abuse. |
-| **Admin access** | Admin endpoints are switched off unless `ADMIN_TOKEN` is set. The token is checked in constant time with a delay on failure, and the endpoints are read-only. |
+| **Admin access** | Admin endpoints are switched off unless `ADMIN_TOKEN` is set. The token is checked in constant time, an IP is locked out for 15 minutes after 10 wrong tries, and the endpoints are read-only and paginated. |
 | **Information leaks** | Errors return short generic messages, with details only in the server log. API docs are hidden in production. No secrets in code (environment variables only). |
 | **Privacy** | Visitor IPs are stored only as a keyed hash (HMAC-SHA256), never in plain form. |
 | **Clickjacking / transport** | `X-Frame-Options: DENY`, `frame-ancestors 'none'`, HSTS, `Referrer-Policy: no-referrer`. The Docker container runs as a non-root user. |
+
+**Database least privilege:** the API only ever INSERTs (forms) and SELECTs (admin), never UPDATE or DELETE. Create its database user with [`sql/least_privilege_postgresql.sql`](sql/least_privilege_postgresql.sql) or [`sql/least_privilege_mysql.sql`](sql/least_privilege_mysql.sql) so a leaked password cannot erase or alter data. On start the API logs warnings for weak settings (short `SECRET_KEY`/`ADMIN_TOKEN`, docs enabled, `*` origin). Set `ALLOWED_HOSTS` to your API's domain to block Host-header attacks.
 
 Limits to know: the rate limiter lives in memory, so it is per server process. For several servers, move it to Redis or use your host's rate limiting.

@@ -201,3 +201,39 @@ def test_admin_query_params_are_validated(client):
 def test_docs_hidden_in_production(client):
     assert client.get("/docs").status_code == 404
     assert client.get("/openapi.json").status_code == 404
+
+
+# ---------- hardening added in the full recheck ---------------------------------
+def test_chunked_oversized_body_rejected_without_content_length(client):
+    def chunks():
+        for _ in range(40):
+            yield b"x" * 1024  # 40 KB, no Content-Length header
+    r = client.post("/api/contact", content=chunks(), headers={"Content-Type": "application/json"})
+    assert r.status_code == 413
+
+
+def test_admin_brute_force_is_locked_out(client):
+    from app.security import failed_admin
+    failed_admin.reset()
+    for _ in range(10):
+        assert client.get("/api/admin/bookings", headers={"Authorization": "Bearer wrong"}).status_code == 401
+    assert client.get("/api/admin/bookings", headers={"Authorization": "Bearer wrong"}).status_code == 429
+    # even the right token is refused while locked out
+    assert client.get("/api/admin/bookings", headers=ADMIN).status_code == 429
+    failed_admin.reset()
+    assert client.get("/api/admin/bookings", headers=ADMIN).status_code == 200
+
+
+def test_admin_subscribers_paginated(client):
+    assert client.get("/api/admin/subscribers?limit=0", headers=ADMIN).status_code == 422
+    assert client.get("/api/admin/subscribers?limit=5", headers=ADMIN).status_code == 200
+
+
+def test_config_warns_about_weak_settings():
+    from app.config import Settings
+    s = Settings()
+    s.admin_token = "short"
+    s.enable_docs = True
+    s.allowed_origins = ["*"]
+    text = " ".join(s.problems())
+    assert "ADMIN_TOKEN" in text and "ENABLE_DOCS" in text and "'*'" in text

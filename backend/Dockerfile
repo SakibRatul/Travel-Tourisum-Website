@@ -17,4 +17,7 @@ USER api
 # their IP address to dodge the rate limit. Set FORWARDED_ALLOW_IPS to the proxy's IP.
 ENV FORWARDED_ALLOW_IPS=127.0.0.1
 EXPOSE 8000
-CMD uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips="$FORWARDED_ALLOW_IPS"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status==200 else 1)"
+# --no-server-header: do not advertise the server software to attackers
+CMD uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-server-header --proxy-headers --forwarded-allow-ips="$FORWARDED_ALLOW_IPS"

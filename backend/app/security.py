@@ -50,6 +50,17 @@ class RateLimiter:
                 self._hits.clear()
             return True
 
+    def is_blocked(self, key: str, limit: int, window: float = 60.0) -> bool:
+        """True if `key` already has `limit` hits in the window (does not add a hit)."""
+        now = time.monotonic()
+        with self._lock:
+            q = self._hits.get(key)
+            if not q:
+                return False
+            while q and now - q[0] > window:
+                q.popleft()
+            return len(q) >= limit
+
     def reset(self) -> None:
         with self._lock:
             self._hits.clear()
@@ -64,23 +75,60 @@ def rate_limit(request: Request) -> None:
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many requests. Please wait a minute and try again.")
 
 
-class BodySizeLimit(BaseHTTPMiddleware):
-    """Reject oversized bodies before they are read into memory."""
+class BodySizeLimit:
+    """Reject oversized bodies without ever holding more than the limit in memory.
 
-    async def dispatch(self, request: Request, call_next):
+    Pure ASGI middleware: a declared Content-Length over the limit is refused at
+    once, and chunked uploads (no Content-Length) are counted as they stream in,
+    so an attacker cannot make the server buffer a huge body.
+    """
+
+    def __init__(self, app) -> None:
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
         limit = get_settings().max_body_bytes
-        length = request.headers.get("content-length")
-        if length is not None:
+        declared = dict(scope["headers"]).get(b"content-length")
+        if declared is not None:
             try:
-                if int(length) > limit:
-                    return JSONResponse({"detail": "Request too large."}, status_code=413)
+                too_big = int(declared) > limit
             except ValueError:
-                return JSONResponse({"detail": "Bad request."}, status_code=400)
-        elif request.method in ("POST", "PUT", "PATCH"):
-            body = await request.body()
-            if len(body) > limit:
-                return JSONResponse({"detail": "Request too large."}, status_code=413)
-        return await call_next(request)
+                await JSONResponse({"detail": "Bad request."}, status_code=400)(scope, receive, send)
+                return
+            if too_big:
+                await JSONResponse({"detail": "Request too large."}, status_code=413)(scope, receive, send)
+                return
+
+        received = 0
+        too_large = False
+
+        async def counting_receive():
+            nonlocal received, too_large
+            if too_large:
+                return {"type": "http.disconnect"}
+            message = await receive()
+            if message["type"] == "http.request":
+                received += len(message.get("body", b""))
+                if received > limit:
+                    too_large = True  # stop reading; the app sees a disconnect
+                    return {"type": "http.disconnect"}
+            return message
+
+        async def tracking_send(message):
+            if too_large:
+                return  # drop whatever the app answers; we send 413 below
+            await send(message)
+
+        try:
+            await self.app(scope, counting_receive, tracking_send)
+        except Exception:
+            if not too_large:
+                raise
+        if too_large:
+            await JSONResponse({"detail": "Request too large."}, status_code=413)(scope, receive, send)
 
 
 class SecurityHeaders(BaseHTTPMiddleware):
@@ -90,6 +138,7 @@ class SecurityHeaders(BaseHTTPMiddleware):
         h["X-Content-Type-Options"] = "nosniff"
         h["X-Frame-Options"] = "DENY"
         h["Referrer-Policy"] = "no-referrer"
+        h["Cross-Origin-Resource-Policy"] = "same-site"
         h["Permissions-Policy"] = "geolocation=(), camera=(), microphone=()"
         h["Cache-Control"] = "no-store"
         h["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
@@ -101,13 +150,20 @@ class SecurityHeaders(BaseHTTPMiddleware):
 _bearer = HTTPBearer(auto_error=False)
 
 
-def require_admin(creds: HTTPAuthorizationCredentials | None = Depends(_bearer)) -> None:
+failed_admin = RateLimiter()
+ADMIN_FAILURES_PER_15_MIN = 10
+
+
+def require_admin(request: Request, creds: HTTPAuthorizationCredentials | None = Depends(_bearer)) -> None:
     token = get_settings().admin_token
     if not token:
         # Admin API is switched off unless ADMIN_TOKEN is configured.
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Not found")
+    ip = client_ip(request)
+    if failed_admin.is_blocked(ip, ADMIN_FAILURES_PER_15_MIN, 900.0):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many failed attempts. Try again later.")
     supplied = creds.credentials if creds else ""
     # constant-time comparison: no timing attack on the token
     if not hmac.compare_digest(supplied.encode(), token.encode()):
-        time.sleep(0.5)  # slow down guessing
+        failed_admin.check(ip, ADMIN_FAILURES_PER_15_MIN, 900.0)  # count this failure
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Unauthorized", headers={"WWW-Authenticate": "Bearer"})

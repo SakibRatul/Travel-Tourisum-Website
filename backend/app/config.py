@@ -50,8 +50,29 @@ class Settings:
         self.rate_limit_per_minute: int = int(os.getenv("RATE_LIMIT_PER_MINUTE", "5"))
         self.max_body_bytes: int = int(os.getenv("MAX_BODY_BYTES", "16384"))
 
+        # Host names this API answers to (comma separated), e.g. api.example.com.
+        # Empty = any. Setting it blocks Host-header attacks.
+        self.allowed_hosts: list[str] = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "").split(",") if h.strip()]
+
         # Interactive API docs are handy in development, off in production.
         self.enable_docs: bool = os.getenv("ENABLE_DOCS", "false").lower() == "true"
+
+    def problems(self) -> list[str]:
+        """Human-readable warnings about an unsafe or incomplete configuration."""
+        out = []
+        if not os.getenv("SECRET_KEY"):
+            out.append("SECRET_KEY is not set: IP hashes change on every restart.")
+        elif len(self.secret_key) < 32:
+            out.append("SECRET_KEY is shorter than 32 characters.")
+        if self.admin_token and len(self.admin_token) < 32:
+            out.append("ADMIN_TOKEN is shorter than 32 characters: use a long random value.")
+        if self.database_url.startswith("sqlite"):
+            out.append("Using SQLite: fine for testing, use PostgreSQL/MySQL in production.")
+        if self.enable_docs:
+            out.append("ENABLE_DOCS is on: switch it off in production.")
+        if "*" in self.allowed_origins:
+            out.append("ALLOWED_ORIGINS contains '*': any website could call the API.")
+        return out
 
 
 @lru_cache

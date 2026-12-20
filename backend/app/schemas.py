@@ -2,7 +2,7 @@
 database: unknown fields are rejected, text is trimmed and length-limited,
 control characters are refused, and choices come from fixed lists."""
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, field_validator, model_validator
@@ -120,7 +120,7 @@ class BookingOut(BaseModel):
     people: int
     comments: str
     status: str
-    created_at: object
+    created_at: datetime
 
 
 class ContactOut(BaseModel):
@@ -130,4 +130,4 @@ class ContactOut(BaseModel):
     email: str
     subject: str
     message: str
-    created_at: object
+    created_at: datetime
