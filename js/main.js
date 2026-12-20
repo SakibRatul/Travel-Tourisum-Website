@@ -14,9 +14,9 @@ $(document).ready(function() {
 
     // ------- Datepicker  js --------//  
 
-      $( function() {
-        $( ".date-picker" ).datepicker();
-      } );
+    if ($.fn.datepicker && $(".date-picker").length) {
+        $(".date-picker").datepicker();
+    }
 
 
     //------- Niceselect  js --------//  
