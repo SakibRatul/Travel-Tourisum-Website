@@ -134,7 +134,7 @@
         <!--========================================== End banner Area =============================================-->	
 
         <!--========================================== Start Form Section =============================================-->	
-        <form action="https://formsubmit.co/sakibratul7@gmail.com" method="POST" class="book-form">
+        <form action="https://formsubmit.co/sakibratul7@gmail.com" method="POST" class="book-form js-ajax-form" data-form="booking" data-success-redirect="congratulation.html">
             <input type="hidden" name="_subject" value="New tour booking request">
             <input type="hidden" name="_next" class="js-next" value="congratulation.html">
             <input type="hidden" name="_template" value="table">
@@ -170,13 +170,13 @@
                 <option value="">Please select package</option>
                 <option value="Sajek Valley">Sajek Valley</option>
                 <option value="Nafakhum">Nafakhum</option>
-                <option value="Cox\'s Bazar">Cox\'s Bazar</option>
+                <option value="Cox's Bazar">Cox\'s Bazar</option>
                 <option value="Sikkim">Sikkim</option>
                 <option value="Sylhet">Sylhet</option>
                 <option value="Darjeeling">Darjeeling</option>
                 <option value="Bandarban">Bandarban</option>
                 <option value="Tanguare Haor">Tanguare Haor</option>
-                <option value="Saint Martin ">Saint Martin </option>
+                <option value="Saint Martin">Saint Martin </option>
               </select>
             </div>
             <div class="form-group">
@@ -187,6 +187,7 @@
               <label for="Comments">Comments</label>
               <textarea id="Comments" name="Comments" maxlength="1000"></textarea>
             </div>
+            <div class="alert-msg booking-alert" role="status" aria-live="polite"></div>
             <input type="submit" value="submit" class="btn" name="send">
           </form>
           
@@ -238,14 +239,14 @@ We help travellers discover the best of Bangladesh and its neighbours: the tea g
 Get new destinations, tour packages and travel tips straight to your inbox.
 </p>								
                             <div id="mc_embed_signup">
-                                <form action="https://formsubmit.co/sakibratul7@gmail.com" method="POST" class="subscription relative js-ajax-form">
+                                <form action="https://formsubmit.co/sakibratul7@gmail.com" method="POST" class="subscription relative js-ajax-form" data-form="newsletter">
                                 <input type="hidden" name="_subject" value="New newsletter subscriber">
                                 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
                                 <div class="input-group d-flex flex-row">
                                     <input name="email" placeholder="Email Address" aria-label="Email address" required type="email" maxlength="120" autocomplete="email">
                                     <button class="btn bb-btn" aria-label="Subscribe"><span class="lnr lnr-location"></span></button>
                                 </div>
-                                <div class="mt-10 info alert-msg"></div>
+                                <div class="mt-10 info alert-msg" role="status" aria-live="polite"></div>
                             </form>
                             </div>
                         </div>
@@ -279,6 +280,7 @@ Get new destinations, tour packages and travel tips straight to your inbox.
         <script src="js/hoverIntent.js"></script>
         <script src="js/superfish.min.js"></script>					
         <script src="js/owl.carousel.min.js"></script>							
+        <script src="js/config.js"></script>							
         <script src="js/mail-script.js"></script>	
         <script src="js/main.js"></script>	
         <script src="js/form.js"></script>

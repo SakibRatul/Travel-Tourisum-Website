@@ -6,13 +6,15 @@ If you find a security problem in this website, please email **sakibratul7@gmail
 
 ## How the site is protected
 
-Travelista is a **static website** (HTML, CSS and JavaScript only). There is no server code, no database and no user accounts, so there is nothing on the server side to break into. All protection happens in the browser:
+Travelista is a **static website** (HTML, CSS and JavaScript) with an **optional backend API** in [`backend/`](backend/) that stores form submissions in a database. The website itself has no server code and no user accounts. The backend's protections (SQL-injection-proof database layer, strict validation, rate limiting, CORS, admin token, hashed IPs) are described in [backend/README.md](backend/README.md#how-it-is-protected).
+
+In the browser:
 
 | Threat | Protection |
 | --- | --- |
 | Cross-site scripting (XSS) | Content-Security-Policy on every page: scripts only load from this site, no inline scripts or inline event handlers, no `eval`, no browser plugins (`object-src 'none'`). Form messages are written with `.text()`, never as HTML. |
 | Clickjacking | `js/security.js` refuses to run inside another site's frame (a `<meta>` CSP cannot set `frame-ancestors`). |
-| Data sent to the wrong place | CSP `form-action` and `connect-src` only allow this site and FormSubmit. |
+| Data sent to the wrong place | CSP `form-action` and `connect-src` only allow this site, FormSubmit and (once configured) the site's own API. |
 | Reverse tabnabbing / referrer leaks | All external links use `rel="noopener noreferrer"`; site-wide `strict-origin-when-cross-origin` referrer policy. |
 | Malicious links | `javascript:`, `data:` and `vbscript:` links are removed at load time. |
 | Spam and form abuse | Hidden honeypot field, required fields, length limits, email check, 30-second resend cooldown, FormSubmit's own CAPTCHA on the booking form. |
