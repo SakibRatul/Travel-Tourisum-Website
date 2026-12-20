@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
@@ -26,6 +27,8 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    for warning in settings.problems():
+        log.warning("configuration: %s", warning)
     init_db()
     yield
 
@@ -40,6 +43,8 @@ app = FastAPI(
 )
 
 # Order matters: the outermost middleware is added last.
+if settings.allowed_hosts:
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
 app.add_middleware(SecurityHeaders)
 app.add_middleware(BodySizeLimit)
 app.add_middleware(
@@ -133,5 +138,6 @@ def list_messages(limit: int = Query(50, ge=1, le=500), offset: int = Query(0, g
 
 
 @app.get("/api/admin/subscribers", dependencies=[Depends(require_admin)])
-def list_subscribers(db: Session = Depends(get_db)):
-    return [{"email": s.email, "created_at": s.created_at} for s in db.execute(select(Subscriber)).scalars()]
+def list_subscribers(limit: int = Query(100, ge=1, le=1000), offset: int = Query(0, ge=0), db: Session = Depends(get_db)):
+    rows = db.execute(select(Subscriber).order_by(Subscriber.created_at.desc()).limit(limit).offset(offset)).scalars()
+    return [{"email": s.email, "created_at": s.created_at} for s in rows]

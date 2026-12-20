@@ -20,11 +20,12 @@ In the browser:
 | Spam and form abuse | Hidden honeypot field, required fields, length limits, email check, 30-second resend cooldown, FormSubmit's own CAPTCHA on the booking form. |
 | Mixed content | `upgrade-insecure-requests`; all links and assets use HTTPS. |
 | Known library vulnerabilities | jQuery 3.7.1, Bootstrap 4.6.2, Popper 1.16.1, Owl Carousel 2.3.4. Unused plugins (jQuery UI, Magnific Popup, Nice Select, Mailchimp) were removed. |
+| Source code exposed on the live site | GitHub Pages is deployed by a workflow that publishes only the website files. `backend/`, SQL schemas, tests, scripts and SCSS are never served, and the build fails if a `.py`, `.sql`, `.env`, `.db`, `.scss` or `.md` file would be published. |
 | Leaked secrets | The repository contains no API keys, passwords or tokens. |
 
 ## Settings to keep switched on (GitHub)
 
-- **Settings → Pages → Enforce HTTPS**
+- **Settings → Pages → Source: GitHub Actions** (so only website files are public) and **Enforce HTTPS**
 - **Settings → Code security → Dependabot alerts** and **Secret scanning**
 
 ## Changing the form email
