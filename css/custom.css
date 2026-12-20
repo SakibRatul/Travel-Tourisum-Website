@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Travelista – polish layer (loaded after main.css on every page)
+   ========================================================================== */
+
+:root {
+  --brand: #f8b600;
+  --brand-dark: #e0a400;
+  --ink: #222;
+  --text: #555;
+  --muted: #777;
+  --line: #ececec;
+  --radius: 10px;
+}
+
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img { max-width: 100%; height: auto; }
+
+/* Keyboard focus that is actually visible */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+#header.header-scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, .18); }
+/* The template's menu row sat on top of the mobile menu button, so taps never reached it */
+#mobile-nav-toggle { position: relative; z-index: 999; }
+
+/* ---------- Banner breadcrumb ---------- */
+.about-banner .link-nav a { color: #fff; }
+.about-banner .link-nav .lnr { margin: 0 8px; font-size: 12px; }
+
+/* ---------- Cards: same image shape everywhere ---------- */
+.single-destination .thumb img,
+.single-destinations .thumb img,
+.single-recent-blog-post .thumb img,
+.single-other-issue img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.single-destination, .single-destinations, .single-recent-blog-post .thumb { border-radius: var(--radius); overflow: hidden; }
+.single-destinations {
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .06);
+  transition: transform .25s ease, box-shadow .25s ease;
+  margin-bottom: 30px;
+}
+.single-destinations:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, .12); }
+.single-destination { margin-bottom: 30px; }
+.single-destination img, .single-recent-blog-post img { transition: transform .5s ease; }
+.single-destination:hover img, .single-recent-blog-post:hover img { transform: scale(1.05); }
+.single-recent-blog-post .thumb { overflow: hidden; }
+
+/* Hot-deals slider image */
+.active-hot-deal-carusel .thumb img,
+.single-carusel .thumb img { width: 100%; max-height: 520px; object-fit: cover; border-radius: var(--radius); }
+
+/* ---------- Article / detail pages ---------- */
+.details-area { padding-top: 10px; }
+.details-area > .container { max-width: 880px; }
+.details-area .container div,
+.details-area .container p { text-align: left; }
+.details-area p {
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+.details-area h3, .details-area h4, .details-area h5 {
+  color: var(--ink);
+  text-align: left;
+  margin: 34px 0 14px;
+  padding-left: 14px;
+  border-left: 4px solid var(--brand);
+  line-height: 1.35;
+}
+.details-area h3 { font-size: 24px; }
+.details-area h4 { font-size: 21px; }
+.details-area h5 { font-size: 18px; }
+.details-area h3 + br, .details-area h4 + br, .details-area h5 + br { display: none; }
+.details-area img {
+  display: block;
+  margin: 10px auto 24px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .10);
+}
+.about-info-area .info-left img { border-radius: var(--radius); box-shadow: 0 8px 28px rgba(0, 0, 0, .10); }
+.about-info-area .info-right p { line-height: 1.85; }
+
+/* Bulleted lists made from the old "⦿" text */
+.check-list { list-style: none; padding: 0; margin: 0 0 18px; }
+.check-list li {
+  position: relative;
+  padding: 7px 0 7px 30px;
+  color: var(--text);
+  line-height: 1.7;
+  border-bottom: 1px dashed var(--line);
+}
+.check-list li:last-child { border-bottom: 0; }
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 15px;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--brand);
+  border-bottom: 2px solid var(--brand);
+  transform: rotate(-45deg);
+}
+
+/* Departure dates as chips */
+.date-list { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.date-list li {
+  background: #fff8e1;
+  border: 1px solid #ffe08a;
+  color: #6b5200;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Booking call-to-action at the end of package pages */
+.details-area .single-carusel { text-align: center; margin: 30px 0 10px; }
+.details-area .single-carusel .price-detials,
+.details-area .single-carusel .thumb { position: static; transform: none; left: auto; top: auto; width: auto; }
+.details-area .price-btn {
+  display: inline-block;
+  padding: 14px 34px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  transition: background .2s ease, transform .2s ease;
+}
+.details-area .price-btn:hover { background: var(--brand-dark); transform: translateY(-2px); }
+
+/* ---------- Buttons ---------- */
+.primary-btn, .genric-btn.primary, .price-btn { transition: background .2s ease, transform .2s ease; }
+
+/* ---------- Footer ---------- */
+.footer-area a:hover { color: var(--brand); }
+.footer-text a { color: var(--brand); }
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all .3s ease;
+  z-index: 990;
+}
+.back-to-top.show { opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover { background: var(--brand-dark); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 767px) {
+  .details-area p { font-size: 15px; }
+  .details-area h4 { font-size: 19px; }
+  .details-area h5 { font-size: 17px; }
+  .about-banner .about-content h1 { font-size: 30px; line-height: 1.25; }
+  .section-gap { padding: 70px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* keep the booking button centred inside left-aligned articles */
+.details-area .container div.single-carusel,
+.details-area .container .single-carusel div { text-align: center; }
+
+/* ---------- Mobile menu: solid, readable panel ---------- */
+#mobile-nav { background: #04091e; box-shadow: 4px 0 24px rgba(0, 0, 0, .4); padding-top: 70px; }
+#mobile-nav ul li a { padding: 12px 22px; letter-spacing: .5px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+#mobile-nav ul li a:hover { color: var(--brand); }
+#mobile-body-overly { background: rgba(4, 9, 30, .6); }

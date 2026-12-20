@@ -2475,7 +2475,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 
 /*-------- Start Banner Area ------------*/
 .banner-area {
-  background: url(../img/hero-bg.jpeg) center;
+  background: url(../img/hero-bg.webp) center;
   background-size: cover;
 }
 
@@ -2680,7 +2680,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 /*-------- end Popular-destination Area ------------*/
 /*-------- start price Area ------------*/
 .price-area {
-  background: url(../img/price-bg.png);
+  background: url(../img/price-bg.webp);
   background-size: cover;
 }
 
@@ -2998,7 +2998,7 @@ body.mobile-nav-active #mobile-nav-toggle {
 }
 
 .about-banner {
-  background: url(../img/top-banner1.jpeg) center;
+  background: url(../img/top-banner1.webp) center;
   background-size: cover;
 }
 

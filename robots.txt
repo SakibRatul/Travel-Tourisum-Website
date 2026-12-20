@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sakibratul.github.io/Travel-Tourisum-Website/sitemap.xml

@@ -2,7 +2,9 @@
 
 A multi-page travel website for exploring Bangladesh and nearby destinations: popular places, tour packages, hotels and resorts, travel blogs and tips, travel insurance, and a trip-booking form.
 
-Built with HTML, CSS (Bootstrap 4, SCSS sources in `scss/`), jQuery and Owl Carousel, based on the free Colorlib "Travel" template (CC BY 3.0).
+Built with HTML5, CSS (Bootstrap 4, SCSS sources in `scss/`, site-wide polish in `css/custom.css`), jQuery 3.7, Owl Carousel 2.3 and Magnific Popup, based on the free Colorlib "Travel" template (CC BY 3.0).
+
+**Highlights:** responsive layout, WebP images, Open Graph previews, sitemap, accessible navigation, and forms that work on static hosting.
 
 ## Run locally
 

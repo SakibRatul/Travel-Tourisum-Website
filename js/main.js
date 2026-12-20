@@ -253,6 +253,16 @@ $(document).ready(function() {
         }
     });
 
+    //------- Back to top --------//
+    var $toTop = $('<a href="#" class="back-to-top" aria-label="Back to top"><span class="lnr lnr-chevron-up"></span></a>').appendTo('body');
+    $(window).on('scroll', function() {
+        $toTop.toggleClass('show', $(this).scrollTop() > 600);
+    });
+    $toTop.on('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     //------- Footer year --------//
     $('.js-year').text(new Date().getFullYear());
 
